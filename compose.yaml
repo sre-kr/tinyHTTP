@@ -1,0 +1,27 @@
+x-tinyhttp: &tinyhttp
+  build: .
+  restart: on-failure
+  healthcheck:
+    test: ["CMD", "/tinyhttp", "-healthcheck"]
+    interval: 2s
+    timeout: 2s
+    retries: 3
+  stop_grace_period: 15s
+
+services:
+  tinyhttp:
+    <<: *tinyhttp
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+
+  crash-test:
+    <<: *tinyhttp
+    profiles: [crash-test]
+    environment:
+      ALLOW_CRASH_TEST: "1"
