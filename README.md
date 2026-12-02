@@ -10,6 +10,8 @@ make up  # or: docker compose up -d --build --wait
 
 Startup waits for health. Open [localhost:8080](http://localhost:8080/) for `Hello from tinyHTTP!`. A cold build pulls the Go builder image.
 
+To stop the service and remove its container and network, run `make down` or `docker compose down`.
+
 ## 2. Verify health and endpoints
 
 ```sh
